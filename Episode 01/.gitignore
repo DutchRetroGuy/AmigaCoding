@@ -1,0 +1,13 @@
+# Ignore build artefacts
+*.o
+Example
+Example.adf
+build/*
+
+# Ignore build artefacts in the Amiga directory
+amiga/dh0/*
+!/amiga/dh0/s
+
+# Ignore the kickstart ROM
+amiga/kickstart/*
+!amiga/kickstart/readme*

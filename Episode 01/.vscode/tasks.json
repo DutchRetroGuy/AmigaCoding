@@ -1,0 +1,87 @@
+{
+	// This file contains the various building tasks for the project.
+	// Note: the "amigaassembly: compile current file" task overrides the built-in variant.
+	//       This is needed to allow the build flags to be passed correctly.
+	"version": "2.0.0",
+	"tasks": [
+		// Task make: install calls 'make install'
+		{
+			"label": "make: install",
+			"type": "shell",
+			"command": "C:\\Users\\Development\\.vscode\\extensions\\prb28.amiga-assembly-1.9.1\\resources\\bin\\win32\\make",
+			"args": [
+				"install"
+			],
+			"options": {
+				// Run make from the project root, where the Makefile lives.
+				"cwd": "${workspaceFolder}"
+			},
+			// This is the task Ctrl+Shift+B / Cmd+Shift+B will run.
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"problemMatcher": [],
+			"presentation": {
+				"reveal": "always",
+				"panel": "shared",
+				"clear": true
+			}
+		},
+		// Task make: build calls 'make'
+		{
+			"label": "make: build",
+			"type": "shell",
+			"command": "C:\\Users\\Development\\.vscode\\extensions\\prb28.amiga-assembly-1.9.1\\resources\\bin\\win32\\make",
+			"args": [],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"group": "build",
+			"problemMatcher": []
+		},
+		// Task make: install calls 'make clean'
+		{
+			"label": "make: clean",
+			"type": "shell",
+			"command": "C:\\Users\\Development\\.vscode\\extensions\\prb28.amiga-assembly-1.9.1\\resources\\bin\\win32\\make",
+			"args": [
+				"clean"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"problemMatcher": []
+		},
+		// Compile current file is used by the extension to check syntax
+		// NOTE: this needs to be here to allow includes to work in the editor
+		{
+			"type": "amigaassembly",
+			"vasm": {
+				"enabled": true,
+				"command": "${config:amiga-assembly.binDir}/vasmm68k_mot",
+				"args": [
+					"-m68000",
+					"-allmp",
+					"-kick1hunks",
+					"-Fhunk",
+					"-nowarn=62",
+					"-wfail",
+					"-linedebug",
+					"-IC:\\Users\\Development\\Desktop\\AmigaCoding\\Resources\\NDK_3.9\\Include\\include_i",
+					"-IStartup",
+					"-ISupport"
+				]
+			},
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"problemMatcher": [],
+			"label": "amigaassembly: compile current file",
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			}
+		}
+	]
+}

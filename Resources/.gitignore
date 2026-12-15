@@ -1,0 +1,15 @@
+# Ignore build artefacts
+*.o
+
+# Ignore build artefacts in the Amiga directory
+amiga/dh0/*
+!/amiga/dh0/s
+
+# Ignore the kickstart ROM
+amiga/kickstart/*
+!amiga/kickstart/readme*
+
+# Ignore other directories
+NDK_3.9
+makefile
+.vscode

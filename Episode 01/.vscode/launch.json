@@ -1,0 +1,29 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "amiga-assembly",
+            "request": "launch",
+            "name": "WinUAE Debug",
+            "stopOnEntry": false,
+            "program": "${workspaceFolder}/amiga/dh0/Example",
+            "remoteProgram": "SYS:Example",
+            "emulatorType": "winuae",
+            // quickstart=a500,0 is cycle accurate, no expansions
+            // quickstart=a500,1 is cycle accurate, 1MB RAM
+            // quickstart=a1200,0 is cycle accurate, no expansions
+            // quickstart=a1200,1 is cycle accurate, 4MB Fast RAM
+            "emulatorArgs": [
+                "-s",
+                "quickstart=a500,1",
+                "-s",
+                "filesystem=rw,dh0:${workspaceFolder}/amiga/dh0",
+                "-s",
+				"joyport1=kbd2",
+                "-r",
+                "${workspaceFolder}/amiga/kickstart/Kick13.rom"
+            ],
+            "preLaunchTask": "make: install",
+        },
+    ]
+}

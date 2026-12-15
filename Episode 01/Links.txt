@@ -1,0 +1,7 @@
+NDK 3.9 via Amigaworld.de:
+https://os.amigaworld.de/index.php?lang=en&page=12
+
+Kickstart 1.3 via Amiga Forever:
+https://www.amigaforever.com/
+
+Make via extension, add to path

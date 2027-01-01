@@ -44,6 +44,22 @@ ASMFLAGS_STARTUP=-no-opt -nowarn=62 -kick1hunks -Fhunk -m68010 -allmp -linedebug
 # Setup linker flags
 LNKFLAGS=$(LIBS) -l amiga -bamigahunk
 
+# Detect type of OS used (Windows or Unix-like)
+# Note: the $(strip \) is used to avoid problems with escaping '\'.
+ifeq ($(OS),Windows_NT)
+    DETECTED_OS := Windows
+    SLASH := $(strip \)
+	CP := copy /Y >NUL 2>NUL
+	RM := del /Q /F >NUL 2>NUL
+	MKDIR := mkdir >NUL 
+else
+    DETECTED_OS := Unix-like
+	SLASH := /
+	CP := cp -u -f 
+	RM := rm -f 
+	MKDIR := mkdir -p 
+endif
+
 # Setup required suffixes for make
 .SUFFIXES: .asm .o
 
